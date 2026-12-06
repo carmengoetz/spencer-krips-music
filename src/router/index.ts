@@ -324,7 +324,7 @@ router.beforeEach((to, from, next) => {
 
   // Remove any stale meta tags from the document using the key attribute we set below.
   Array.from(document.querySelectorAll("[data-vue-router-controlled]")).map(
-    (el) => el.parentNode?.removeChild(el)
+    (el) => el.parentNode?.removeChild(el),
   );
 
   if (!to.meta?.metaTags) return next();
@@ -345,6 +345,15 @@ router.beforeEach((to, from, next) => {
     .forEach((tag: any) => document.head.appendChild(tag));
 
   next();
+});
+
+// Track pageviews after each route change
+router.afterEach((to, from) => {
+  // For GA4:
+  window.gtag("event", "page_view", {
+    page_path: to.path, // Track the route path
+    page_title: to.meta?.title || document.title, // Optional: track page title
+  });
 });
 
 export default router;
