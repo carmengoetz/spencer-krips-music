@@ -348,12 +348,12 @@ router.beforeEach((to, from, next) => {
 });
 
 // Track pageviews after each route change
-router.afterEach((to, from) => {
-  // For GA4:
-  window.gtag("event", "page_view", {
-    page_path: to.path, // Track the route path
-    page_title: to.meta?.title || document.title, // Optional: track page title
-  });
-});
+// router.afterEach((to, from) => {
+//   // For GA4:
+//   window.gtag("event", "page_view", {
+//     page_path: to.path, // Track the route path
+//     page_title: to.meta?.title || document.title, // Optional: track page title
+//   });
+// });
 
 export default router;
